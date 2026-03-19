@@ -14,10 +14,13 @@ public class Book
     public int PagesNumber { get; set; }
     public DateTime PublicationYear { get; set; }
     public decimal Cost { get; set; }
-    public decimal Price { get; set; }
+    public decimal CurrentPrice { get; set; }
+    public decimal OriginalPrice { get; set; }
+    public int StockQuantity { get; set; } 
     public ICollection<Author> Authors { get; set; }    
     public ICollection<Genre> Genres { get; set; }    
     public int EditionId { get; set; }
     public Edition Edition { get; set; }
+    public ICollection<Sale> Sales { get; set; }
     //public int ContinuationId { get; set; } ////продовження
 }

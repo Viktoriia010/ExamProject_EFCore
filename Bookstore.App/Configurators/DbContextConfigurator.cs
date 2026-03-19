@@ -14,8 +14,8 @@ public static class DbContextConfigurator
     public static void Configure(DbContextOptionsBuilder options)
     {
         var configuration = new ConfigurationBuilder()
-            .SetBasePath(Directory.GetCurrentDirectory())
-            .AddJsonFile("appsettings.json")
+            .SetBasePath(AppContext.BaseDirectory)
+            .AddJsonFile("appsettings.json", optional: false)
             .Build();
 
         options.UseSqlServer(

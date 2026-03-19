@@ -16,6 +16,8 @@ public class BookstoreDbContext: DbContext
     public DbSet<Author> Authors { get; set; }
     public DbSet<Genre> Genres { get; set; }
     public DbSet<Edition> Editions { get; set; }
+    public DbSet<Sale> Sales  { get; set; }
+    public DbSet<User> Users  { get; set; }
 
     public BookstoreDbContext(DbContextOptions<BookstoreDbContext> options) : base(options)
     {
@@ -23,6 +25,11 @@ public class BookstoreDbContext: DbContext
     }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-
+        modelBuilder.ApplyConfiguration(new UserConfiguration());
+        modelBuilder.ApplyConfiguration(new BooksConfiguration());
+        modelBuilder.ApplyConfiguration(new AuthorsConfiguration());
+        modelBuilder.ApplyConfiguration(new EditionConfiguration());
+        modelBuilder.ApplyConfiguration(new GenresConfiguration());
+        modelBuilder.ApplyConfiguration(new SaleConfiguration());
     }
 }

@@ -30,6 +30,10 @@ public class BooksRepository(BookstoreDbContext context)
             context.Books.Remove(book);
             context.SaveChanges();
         }
+        else
+        {
+            throw new Exception("Book not found");
+        }
     }
 
     public void UpdateBook(Book updatedBook)

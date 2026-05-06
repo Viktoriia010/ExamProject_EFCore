@@ -31,7 +31,12 @@ public class AuthorRepository(BookstoreDbContext context)
             context.SaveChanges();
         }
     }
-
+    public List<Author> GetAuthorsByIds(List<int> ids)
+    {
+        return context.Authors
+            .Where(a => ids.Contains(a.Id))
+            .ToList();
+    }
     public Author? GetAuthorById(int id)
     {
         return context.Authors.FirstOrDefault(a => a.Id == id);

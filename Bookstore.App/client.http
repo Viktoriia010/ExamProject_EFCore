@@ -1,0 +1,50 @@
+﻿
+GET http://127.0.0.1:8080/books
+###
+GET http://127.0.0.1:8080/books/1
+###
+GET http://127.0.0.1:8080/books/new
+###
+GET http://127.0.0.1:8080/books/popular
+###
+GET http://127.0.0.1:8080/books/popular/authors
+###
+GET http://127.0.0.1:8080/books/popular/genres
+###
+GET http://127.0.0.1:8080/books?authors=Tolstoy
+###
+
+POST http://localhost:8080/books
+ConnectType: application/json
+
+{
+  "Title": "Test Book 2 Title",
+  "PagesNumber": 350,
+  "PublicationYear": "2020-01-01T00:00:00",
+  "OriginalPrice": 29.99,
+  "CurrentPrice": 19.99,
+  "StockQuantity": 50,
+  "EditionId": 13,
+  "AuthorIds": [13],
+  "GenreIds": [13]
+}
+###
+
+PUT http://localhost:8080/books/1
+ConnectType: application/json
+
+{
+  "Title": "Updated 2",
+  "PagesNumber": 750,
+  "PublicationYear": "2020-01-01T00:00:00",
+  "OriginalPrice": 29.99,
+  "CurrentPrice": 19.99,
+  "StockQuantity": 50,
+  "EditionId": 13,
+  "AuthorIds": null,
+  "GenreIds": null
+}
+
+###
+DELETE http://127.0.0.1:8080/books/1
+

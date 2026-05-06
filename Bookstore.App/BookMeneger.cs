@@ -370,7 +370,7 @@ public class BookMeneger(BookService bookService)
                         break;
                             
                 }
-                bookService.UpdateBook(book);
+                bookService.UpdateBook(book, id);
                 Console.WriteLine("Book updated!");
             }
 

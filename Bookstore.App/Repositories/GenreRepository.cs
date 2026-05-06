@@ -42,7 +42,12 @@ public class GenreRepository(BookstoreDbContext context)
             .Where(g => g.Name.Contains(name))
             .ToList();
     }
-
+    public List<Genre> GetGenresByIds(List<int> ids)
+    {
+        return context.Genres
+            .Where(g => ids.Contains(g.Id))
+            .ToList();
+    }
     public void UpdateGenre(Genre genre)
     {
         context.Genres.Update(genre);
